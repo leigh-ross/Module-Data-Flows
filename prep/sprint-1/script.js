@@ -1,22 +1,21 @@
+// Begin with an empty state
 const state = {
-  films: [
-    {
-      title: "Killing of Flower Moon",
-      director: "Martin Scorsese",
-      times: ["15:35"],
-      certificate: "15",
-      duration: 112,
-    },
-    {
-      title: "Typist Artist Pirate King",
-      director: "Carol Morley",
-      times: ["15:00", "20:00"],
-      certificate: "12A",
-      duration: 108,
-    },
-  ],
+  films: [],
   searchTerm: "",
 };
+
+const endpoint =
+  "https://curriculum.codeyourfuture.io/itp/dummy-apis/films.json";
+
+const fetchFilms = async () => {
+  const response = await fetch(endpoint);
+  return await response.json();
+};
+
+fetchFilms().then((films) => {
+  state.films = films;
+  render();
+});
 
 const template = document.getElementById("film-card");
 const resultsContainer = document.getElementById("results");
