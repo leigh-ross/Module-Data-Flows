@@ -15,9 +15,14 @@ const searchBox = document.getElementById("search");
 // 2. Define your functions
 const fetchFilms = async () => {
   const response = await fetch(endpoint);
-  if (!response.ok) throw new Error("Network response was not ok"); // Good practice!
   return await response.json();
 };
+
+fetchFilms().then((films) => {
+  // When the fetchFilms Promise resolves, this callback will be called.
+  state.films = films;
+  render();
+});
 
 const createFilmCard = ({ title, director, certificate, duration }) => {
   const card = template.content.cloneNode(true);
